@@ -30,11 +30,11 @@ RRT\* is randomised: two runs on the same map, start and goal give different pat
 | IoU | 0.730 | 0.678 |
 | Dice | 0.836 | 0.795 |
 | Start–goal connected | 100% | 97% |
-| Path cost / reference cost (mean) | _TBD_ | _TBD_ |
-| Path cost / reference cost (90th percentile) | _TBD_ | _TBD_ |
-| Time per map | 1.6 s (1 CPU core) | 4.6 ms (RTX 3060 Laptop GPU, batch 1) |
+| Path cost / reference cost (mean) | 1.000 | 1.003 |
+| Path cost / reference cost (90th percentile) | 1.004 | 1.012 |
+| Time per map | 1.4 s (1 CPU core) | 4.6 ms (RTX 3060 Laptop GPU, batch 1) |
 
-300 benchmark maps, fixed terrain, RRT\* with 3000 iterations. _TBD: path cost summary._ A second RRT\* run reaches an IoU of only 0.73, so much of the remaining IoU gap comes from the planner's own randomness. The forward pass is a few hundred times faster than planning (RRT\* time measured with 16 runs in parallel).
+300 benchmark maps, fixed terrain, RRT\* with 3000 iterations. On average the U-Net path costs only 0.3% more than the RRT\* path, and at most 1.2% more on 90% of the maps. A second RRT\* run reaches an IoU of only 0.73, so much of the remaining IoU gap comes from the planner's own randomness. The forward pass is a few hundred times faster than planning (RRT\* time measured with 16 runs in parallel).
 
 *Start–goal connected* is measured on the raw thresholded output. For the path itself, gaps are bridged by the most probable route between start and goal, so every map gets a path. *Path cost* uses the planner's objective (length + 10 × elevation cost) on the cheapest route through each path; 1.00 means as cheap as the reference RRT\* path.
 
